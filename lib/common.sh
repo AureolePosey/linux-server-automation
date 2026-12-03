@@ -5,10 +5,11 @@ _log() {
     local level="${1:?Niveau de log manquant}"
     local message="${2-}"
     local log_dir="${LOG_DIR:-/var/log/devops-tool}"
+    local log_filename="common.log"
     local log_file
     local timestamp
 
-    log_file="$log_dir/common.log"
+    log_file="$log_dir/$log_filename"
 
     # Essayer le dossier et le fichier de logs principal
     if ! mkdir -p "$log_dir" 2>/dev/null ||
@@ -16,7 +17,7 @@ _log() {
 
         # Utiliser le dossier personnel en secours
         log_dir="${HOME}/.local/state/devops-tool"
-        log_file="$log_dir/common.log"
+        log_file="$log_dir/$log_filename"
 
         if ! mkdir -p "$log_dir" 2>/dev/null ||
            ! touch "$log_file" 2>/dev/null; then
@@ -37,6 +38,7 @@ _log() {
             tee -a "$log_file"
     fi
 }
+
 
 # Journalisation INFO
 log_info() {
