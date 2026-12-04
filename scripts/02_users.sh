@@ -96,7 +96,7 @@ else
 fi
 
 # Configurer les permissions sudo limitées à Nginx.
-SUDOERS_FILE="/etc/sudoers.d/deploy-nginx"
+SUDOERS_FILE="/etc/sudoers.d/${DEPLOY_USER}-nginx"
 SUDOERS_TMP="$(mktemp)"
 
 # Supprimer le fichier temporaire à la sortie du script.
@@ -106,16 +106,19 @@ trap 'rm -f "$SUDOERS_TMP"' EXIT
 printf '%s ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx, /usr/bin/systemctl restart nginx\n' "$DEPLOY_USER" > "$SUDOERS_TMP"
 
 # Valider la syntaxe avant installation.
-if ! visudo -cf "$SUDOERS_TMP"; then
+if ! visudo -c -q -f "$SUDOERS_TMP"; then
     die "La règle sudoers est invalide. Installation annulée."
 fi
 
-# Installer la règle avec les permissions sécurisées.
-install -o root -g root -m 0440 "$SUDOERS_TMP" "$SUDOERS_FILE"
-
-# Vérifier la configuration sudoers complète.
-if ! visudo -c; then
-    die "La configuration sudoers globale est invalide."
+# Installer uniquement si le contenu est différent.
+if [[ -f "$SUDOERS_FILE" ]] && cmp -s "$SUDOERS_TMP" "$SUDOERS_FILE"; then
+    log_info "Les permissions sudo pour Nginx sont déjà à jour."
+else
+    install -o root -g root -m 0440 "$SUDOERS_TMP" "$SUDOERS_FILE"
+    log_info "Permissions sudo limitées à Nginx mises à jour pour $DEPLOY_USER."
 fi
 
-log_info "Permissions sudo limitées à Nginx configurées pour $DEPLOY_USER."
+# Vérifier la configuration sudoers complète.
+if ! visudo -c -q; then
+    die "La configuration sudoers globale est invalide."
+fi
