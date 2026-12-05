@@ -37,9 +37,17 @@ rule_exists() {
 }
 
 # Définir les politiques par défaut
-log_info "Configuration des politiques par défaut."
-ufw default deny incoming
-ufw default allow outgoing
+# Lire l'état actuel du pare-feu
+UFW_STATUS="$(ufw status verbose)"
+
+# Vérifier les politiques par défaut
+if grep -Fq "Default: deny (incoming), allow (outgoing)" <<< "$UFW_STATUS"; then
+    log_info "Les politiques par défaut sont déjà configurées."
+else
+    log_info "Configuration des politiques par défaut."
+    ufw default deny incoming
+    ufw default allow outgoing
+fi
 
 # Autoriser SSH avec protection contre les tentatives répétées
 if rule_exists "limit ${SSH_PORT}/tcp"; then
@@ -58,7 +66,10 @@ else
 fi
 
 # Activer UFW sans interaction
-log_info "Activation du pare-feu."
-ufw --force enable
-
-log_info "Configuration du pare-feu terminée."
+# Activer UFW uniquement s'il est inactif
+if grep -q "^Status: active$" <<< "$UFW_STATUS"; then
+    log_info "Le pare-feu est déjà actif."
+else
+    log_info "Activation du pare-feu."
+    ufw --force enable
+fi
