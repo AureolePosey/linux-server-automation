@@ -26,7 +26,7 @@ fi
 
 # Mettre à jour l'index des paquets
 log_info "Mise à jour de l'index des paquets."
-if ! apt-get update ; then
+if ! apt-get -o APT::Update::Error-Mode=any -o Acquire::Retries=3 update; then
     die "Échec de la mise à jour de l'index des paquets."
 fi
 

@@ -150,7 +150,7 @@ CONTENT_CHANGED=0
 
 if [[ ! -d "$WEB_ROOT" ]]; then
     CONTENT_CHANGED=1
-elif [[ -n "$(rsync -ani --delete \
+elif [[ -n "$(rsync -ani --delete --delete-excluded --exclude='.gitkeep' \
     --chown="$DEPLOY_USER:www-data" \
     --chmod=D2755,F644 \
     "$SITE_SOURCE/" "$WEB_ROOT/")" ]]; then
@@ -213,7 +213,7 @@ fi
 
 # Déployer le contenu uniquement si nécessaire
 if (( CONTENT_CHANGED )); then
-    rsync -a --delete \
+    rsync -a --delete --delete-excluded --exclude='.gitkeep' \
         --chown="$DEPLOY_USER:www-data" \
         --chmod=D2755,F644 \
         "$SITE_SOURCE/" "$WEB_ROOT/"
@@ -240,16 +240,21 @@ if (( DEFAULT_CHANGED )); then
     log_info "Site Nginx par défaut désactivé"
 fi
 
-# Tester la configuration avant le rechargement
-if ! nginx -t; then
-    log_error "Test Nginx échoué. Le rollback sera exécuté."
-    exit 1
-fi
+# Tester et recharger uniquement si la configuration Nginx change
+if (( CONFIG_CHANGED || SITE_LINK_CHANGED || DEFAULT_CHANGED )); then
+    if ! nginx -t; then
+        log_error "Test Nginx échoué. Le rollback sera exécuté."
+        exit 1
+    fi
 
-# Recharger Nginx sans interrompre inutilement les connexions
-if ! systemctl reload nginx; then
-    log_error "Impossible de recharger Nginx"
-    exit 1
+    if ! systemctl reload nginx; then
+        log_error "Impossible de recharger Nginx"
+        exit 1
+    fi
+
+    log_info "Configuration Nginx rechargée"
+elif (( CONTENT_CHANGED )); then
+    log_info "Contenu modifié uniquement : aucun rechargement Nginx nécessaire"
 fi
 
 log_info "Déploiement de $SITE_NAME terminé avec succès"

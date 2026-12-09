@@ -73,3 +73,5 @@ else
     log_info "Activation du pare-feu."
     ufw --force enable
 fi
+
+log_info "Configuration du pare-feu terminée"

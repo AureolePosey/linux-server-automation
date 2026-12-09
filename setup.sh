@@ -20,31 +20,26 @@ SCRIPTS=(
     "06_cron.sh"
 )
 
-echo "=========================================="
-echo "       INSTALLATION DU SERVEUR"
-echo "=========================================="
+log_info "=========================================="
+log_info "INSTALLATION DU SERVEUR"
 
 for script in "${SCRIPTS[@]}"; do
     STEP="$SCRIPT_DIR/scripts/$script"
 
-    echo
-    echo ">>> Début de l'étape : $script"
+    log_info "Début de l'étape : $script"
 
     if bash "$STEP"; then
-        echo "<<< Fin de l'étape : $script"
+        log_info "Fin de l'étape : $script"
     else
         STATUS=$?
-        echo "[ERROR] Échec de l'étape : $script (code $STATUS)"
+        log_error "Échec de l'étape : $script (code $STATUS)"
         exit "$STATUS"
     fi
 done
 
 DURATION=$((SECONDS - START_TIME))
 
-echo
-echo "=========================================="
-echo "       INSTALLATION TERMINÉE"
-echo "=========================================="
-echo "Étapes exécutées : ${#SCRIPTS[@]}"
-echo "Durée totale     : ${DURATION} secondes"
-echo "Résultat         : SUCCÈS"
+log_info "INSTALLATION TERMINÉE"
+log_info "Étapes exécutées : ${#SCRIPTS[@]}"
+log_info "Durée totale : ${DURATION} secondes"
+log_info "Résultat : SUCCÈS"
