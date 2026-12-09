@@ -21,6 +21,7 @@ server {
     }
 
     location = /health {
+        access_log off;
         default_type text/plain;
         return 200 "NordStack is healthy\n";
     }

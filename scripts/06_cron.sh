@@ -32,9 +32,20 @@ else
     log_info "Paquet cron déjà installé"
 fi
 
-# Activer et démarrer le service
-systemctl enable cron
-systemctl start cron
+# Activer le service uniquement s'il ne l'est pas déjà
+if systemctl is-enabled --quiet cron; then
+    log_info "Service cron déjà activé au démarrage"
+else
+    log_info "Activation du service cron au démarrage"
+    systemctl enable cron
+fi
+
+# Démarrer le service uniquement s'il est inactif
+if systemctl is-active --quiet cron; then
+    log_info "Service cron déjà actif"
+else
+    systemctl start cron
+fi
 
 if ! systemctl is-active --quiet cron; then
     die "Le service cron n'est pas actif"
