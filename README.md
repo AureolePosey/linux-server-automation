@@ -147,6 +147,25 @@ Tous les paramètres principaux sont centralisés dans `config/settings.conf`.
 
 Les paramètres SSH doivent être adaptés à l'environnement cible avant le premier lancement.
 
+
+### Configuration par environnement
+
+Le fichier `config/settings.conf` contient les paramètres communs du projet.
+
+Pour personnaliser un serveur, le projet prend en charge `config/settings.local.conf`. Ce fichier est chargé automatiquement après `settings.conf`, s'il existe. Ses valeurs remplacent les valeurs communes.
+
+Pour le créer, copier le modèle :
+
+`cp config/settings.local.conf.example config/settings.local.conf`
+
+Sur Azure, adapter notamment la variable `SSH_ADMIN_USERS` :
+
+`SSH_ADMIN_USERS=("azureuser")`
+
+Le modèle `settings.local.conf.example` est versionné dans Git, mais le fichier `settings.local.conf` est ignoré par `.gitignore`.
+
+**Important :** ne jamais versionner les paramètres ou secrets propres à un serveur.
+
 ## Scripts
 
 ### Installation

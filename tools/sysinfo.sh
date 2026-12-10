@@ -8,6 +8,13 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Charger la configuration et les fonctions communes
 source "$PROJECT_DIR/config/settings.conf"
+
+# Charger la configuration locale si elle existe.
+LOCAL_CONFIG="${PROJECT_DIR}/config/settings.local.conf"
+if [[ -f "$LOCAL_CONFIG" ]]; then
+    # shellcheck disable=SC1090
+    source "$LOCAL_CONFIG"
+fi
 source "$PROJECT_DIR/lib/common.sh"
 
 # Vérifier les commandes nécessaires
