@@ -8,17 +8,8 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # Charger la configuration et la bibliothèque commune
 # shellcheck source=config/settings.conf
-source "$PROJECT_DIR/config/settings.conf"
-
-# Charger la configuration locale si elle existe.
-LOCAL_CONFIG="${PROJECT_DIR}/config/settings.local.conf"
-if [[ -f "$LOCAL_CONFIG" ]]; then
-    # shellcheck disable=SC1090
-    source "$LOCAL_CONFIG"
-fi
-
-# shellcheck source=lib/common.sh
 source "$PROJECT_DIR/lib/common.sh"
+load_config "$PROJECT_DIR"
 
 # Vérifier les privilèges administrateur
 require_root

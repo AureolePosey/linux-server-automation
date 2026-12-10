@@ -4,15 +4,8 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-source "$SCRIPT_DIR/config/settings.conf"
-
-# Charger la configuration locale si elle existe.
-LOCAL_CONFIG="${SCRIPT_DIR}/config/settings.local.conf"
-if [[ -f "$LOCAL_CONFIG" ]]; then
-    # shellcheck disable=SC1090
-    source "$LOCAL_CONFIG"
-fi
 source "$SCRIPT_DIR/lib/common.sh"
+load_config "$SCRIPT_DIR"
 
 require_root
 

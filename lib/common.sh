@@ -74,3 +74,28 @@ require_root() {
 command_exists() {
     [[ $# -gt 0 ]] && command -v "$1" >/dev/null 2>&1
 }
+
+# Charger la configuration commune et locale.
+load_config() {
+    local project_dir="${1:?Répertoire du projet manquant}"
+    local config_file="$project_dir/config/settings.conf"
+    local local_config="$project_dir/config/settings.local.conf"
+
+    if [[ ! -f "$config_file" ]]; then
+        printf 'Configuration introuvable : %s\n' "$config_file" >&2
+        return 1
+    fi
+
+    # shellcheck disable=SC1090
+    source "$config_file"
+
+    if [[ -f "$local_config" ]]; then
+        # shellcheck disable=SC1090
+        source "$local_config"
+    fi
+
+    # shellcheck disable=SC2034
+    SSH_ALLOWED_USERS=("${SSH_ADMIN_USERS[@]}" "$DEPLOY_USER")
+    # shellcheck disable=SC2034
+    BACKUP_SOURCE="$WEB_ROOT"
+}
