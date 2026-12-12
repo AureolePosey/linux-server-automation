@@ -1,0 +1,6 @@
+# Configuration locale propre à chaque serveur.
+# Copier ce fichier sous le nom settings.local.conf
+# puis adapter les valeurs sans modifier settings.conf.
+
+# Administrateur SSH déjà présent sur le serveur.
+SSH_ADMIN_USERS=("azureuser")

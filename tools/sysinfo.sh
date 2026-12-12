@@ -7,8 +7,8 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Charger la configuration et les fonctions communes
-source "$PROJECT_DIR/config/settings.conf"
 source "$PROJECT_DIR/lib/common.sh"
+load_config "$PROJECT_DIR"
 
 # Vérifier les commandes nécessaires
 for cmd in hostname uptime free df awk; do

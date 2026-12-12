@@ -8,10 +8,8 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # Charger la configuration et la bibliothèque commune
 # shellcheck source=config/settings.conf
-source "$PROJECT_DIR/config/settings.conf"
-
-# shellcheck source=lib/common.sh
 source "$PROJECT_DIR/lib/common.sh"
+load_config "$PROJECT_DIR"
 
 # Vérifier les privilèges administrateur
 require_root

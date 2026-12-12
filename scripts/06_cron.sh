@@ -5,8 +5,8 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
-source "$PROJECT_DIR/config/settings.conf"
 source "$PROJECT_DIR/lib/common.sh"
+load_config "$PROJECT_DIR"
 
 require_root
 

@@ -11,10 +11,8 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 
 # Charger la configuration du projet.
-source "$PROJECT_DIR/config/settings.conf"
-
-# Charger la bibliothèque de fonctions communes.
 source "$PROJECT_DIR/lib/common.sh"
+load_config "$PROJECT_DIR"
 require_root
 
 # Vérifier si l'utilisateur de déploiement existe.
