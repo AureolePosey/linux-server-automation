@@ -287,13 +287,20 @@ Ce test couvre notamment l'installation complète, la seconde exécution, les co
 
 ## Captures d'écran
 
-Les captures seront ajoutées dans `docs/assets/`.
+Les captures suivantes illustrent le fonctionnement et les contrôles de NordStack.
 
-| Capture | Fichier prévu |
-|---|---|
-| Site NordStack dans le navigateur | `docs/assets/site.png` |
-| État du pare-feu UFW | `docs/assets/ufw-status.png` |
-| Journal de contrôle automatique | `docs/assets/cron-monitoring.png` |
+| # | Capture | Fichier |
+|---|---|---|
+| 1 | Site NordStack dans le navigateur | `docs/assets/site.png` |
+| 2 | Installation complète réussie | `docs/assets/installation.png` |
+| 3 | Idempotence de l'installation | `docs/assets/idempotence.png` |
+| 4 | Configuration de sécurité SSH et UFW | `docs/assets/security.png` |
+| 5 | Redémarrage automatique de Nginx | `docs/assets/auto-recovery.png` |
+| 6 | Dépôt GitHub et Release v1.1.0 | `docs/assets/github-release.png` |
+
+### Aperçu
+
+Les captures seront intégrées ci-dessous après leur réalisation.
 
 ## Difficultés rencontrées
 
@@ -313,6 +320,7 @@ Plusieurs problèmes ont été rencontrés et corrigés pendant le développemen
 - Aucune alerte par e-mail ou notification externe n'est configurée.
 - Le déploiement actuel cible principalement Ubuntu et les systèmes utilisant APT.
 - La résolution DNS sous WSL peut nécessiter une configuration propre à l'environnement.
+- **Déploiement Azure non réalisé :** la création de la VM a été bloquée par la stratégie Azure de restriction des régions autorisées sur l'abonnement Azure for Students. Le déploiement sur Azure reste donc non validé.
 
 ### Évolutions envisagées
 
@@ -321,7 +329,6 @@ Plusieurs problèmes ont été rencontrés et corrigés pendant le développemen
 - Conteneuriser les services avec Docker.
 - Ajouter une pipeline CI/CD avec GitHub Actions.
 - Automatiser le provisionnement avec Ansible.
-- Déployer l'infrastructure sur Microsoft Azure.
 
 ---
 
