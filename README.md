@@ -289,18 +289,26 @@ Ce test couvre notamment l'installation complète, la seconde exécution, les co
 
 Les captures suivantes illustrent le fonctionnement et les contrôles de NordStack.
 
-| # | Capture | Fichier |
-|---|---|---|
-| 1 | Site NordStack dans le navigateur | `docs/assets/site.png` |
-| 2 | Installation complète réussie | `docs/assets/installation.png` |
-| 3 | Idempotence de l'installation | `docs/assets/idempotence.png` |
-| 4 | Configuration de sécurité SSH et UFW | `docs/assets/security.png` |
-| 5 | Redémarrage automatique de Nginx | `docs/assets/auto-recovery.png` |
-| 6 | Dépôt GitHub et Release v1.1.0 | `docs/assets/github-release.png` |
+### 1. Site NordStack
+![Site NordStack](docs/assets/site.png)
 
-### Aperçu
+### 2. Installation complète
+![Installation complète réussie](docs/assets/installation.png)
 
-Les captures seront intégrées ci-dessous après leur réalisation.
+### 3. Idempotence de l'installation
+![Test d'idempotence](docs/assets/idempotence.png)
+
+### 4. Sécurité SSH et UFW
+![Configuration de sécurité](docs/assets/security.png)
+
+### 5. Auto-réparation des services
+![Redémarrage automatique de Nginx](docs/assets/auto-recovery.png)
+
+### 6. Intégration continue GitHub Actions
+![Pipeline CI GitHub](docs/assets/github-ci.png)
+
+### 7. Release v1.1.0
+![Release GitHub v1.1.0](docs/assets/github-release.png)
 
 ## Difficultés rencontrées
 
